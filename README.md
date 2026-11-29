@@ -1,8 +1,8 @@
 # 托拉姆物语本地世界 · Windows 单机包
 
-**r4（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
+**r5（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
 
-[下载 r4 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r4/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
+[下载 r5 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r5/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
 
 ## 三步快速上手
 
@@ -14,11 +14,17 @@
 
 ## 存档迁移与世界端点
 
-先停服并备份 r2。在 r4 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
+先停服并备份 r2。在 r5 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
 
 内置 `tgs01` 至 `tgs40` 范围内的 37 个已配置世界服。`defaults/profiles/` 提供三个可选试跑档，分别为 `phalanx-smoke.json`、`kuzto-boss-smoke.json`、`forest-wolf-smoke.json`。现有 `.avatars.json` 分离式衣柜存档可继续使用。
 
-## r4 更新
+## r5 更新
+
+- 脱战后每 3 秒自然回复 HP 和 MP，通过 `Event 16` 同步 HUD。坐下或躺下（`act 3`）时自然回复翻倍。`Bask in the Sun` 增强休息时的自然 MP 回复，`Cool Battle Plan` 仅在已装备时启用战斗 MP 回复。
+- 已学习的命运（Fate，`425`）可以单放或接入连击，包含 Lv320 角色。修复 `Opcode 56` 保存非空连击的兼容性，拒绝日志记录规则、行、步骤、技能和标签。自动化覆盖标签 `2/4/6/7`（连击／补位／增幅／执着）的 MP、伤害与 HP 结算。
+- `gm-api.cmd` 和 `start-clash-bg.cmd` 启动时传入 `-ExecutionPolicy Bypass`，打包脚本兼容 Windows PowerShell 5.1。
+
+## r4 修复（r5 延续）
 
 - 修复流水线普攻的命中结算顺序（`act=40` 先于 `act=7`），恢复每次有效命中的 +39 AMPR、普通怪 `Event 7` 掉落结算及尸体溶解、消失和刷怪位释放流程。
 - 定点 Boss 入场先发 `Event 27`，再回 `Opcode 12`。库斯特（Kuzto / 庫斯特，`24100:U587`，拉比蘭斯地區・廣場）在 HP ≤80% 和 ≤50% 时经 `Event 20` 切换形态。实现覆盖 64 个 Boss 的 170/170 个可破坏部位和 `PartAttack(9)`。胜利结算使用 `Dictionary<byte,object>` 的 `Event 7 / action 212`，聊天栏记录通关用时，`Opcode 94` 胜利退出后自动回广场。
@@ -26,14 +32,16 @@
 
 ## Steam 实机记录
 
+Steam 零售客户端 `v2.2.8s` 第 14 轮实测能力点分配、保存非空连击、标签 `2` 降低连击第二段的 MP 消耗、Lv320 命运单放、脱战 MP 条上涨、普攻回蓝、普通怪击杀和冷启动后读取已保存的连击与 EXP。命运作为连击步骤已通过自动化测试。HP 受伤与恢复的 HUD 显示、技能点分配和低 MP 的冷读仍待实机验证。
+
 Steam 零售客户端 `v2.2.8s` 第 12、13 轮实测 Easy 庫斯特从 350,000 HP 自然击杀至 0，服务端记录胜利退出，第 13 轮看到 `00:02:56` 通关记录并自动回到广场。第 12 轮普通怪实测 7 次命中各回复 39 MP，拾取掉落，并在约 14 秒的同镜头采样看到首只怪物模型消失，随后可移动和继续战斗。排名和奖励界面仍待验证。
 
 ## 文件校验
 
-ZIP 共 23 个文件，大小为 **44,130,074 字节（42.09 MB）**。SHA-256 为 `ae668735bf4b5f02a9fe92cead1a04eab06b08034b1d8e1d6064ee57e52383dd`。
+ZIP 共 23 个文件，大小为 **44,139,445 字节（42.09 MB）**。SHA-256 为 `e6b25858234dd5655b8a03488c1a5ae1c37a0d9fa60fe9e5aa848844d44a8ae7`。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r4/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r4/PACKAGE-MANIFEST.json)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r5/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r5/PACKAGE-MANIFEST.json)
