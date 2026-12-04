@@ -1,8 +1,8 @@
 # 托拉姆物语本地世界 · Windows 单机包
 
-**r7.1（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
+**r7.2（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
 
-[下载 r7.1 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.1) · [r7 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7) · [r6 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r6) · [r5 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
+[下载 r7.2 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.2) · [r7.1 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.1) · [r7 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7) · [r6 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r6) · [r5 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
 
 ## 三步快速上手
 
@@ -14,15 +14,16 @@
 
 ## 存档迁移与世界端点
 
-先停服并备份 r2。在 r7.1 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
+先停服并备份 r2。在 r7.2 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
 
 内置 `tgs01` 至 `tgs40` 范围内的 37 个已配置世界服。`defaults/profiles/` 提供三个可选试跑档，分别为 `phalanx-smoke.json`、`kuzto-boss-smoke.json`、`forest-wolf-smoke.json`。现有 `.avatars.json` 分离式衣柜存档可继续使用。
 
-## r7.1 热修
+## r7.2 热修
 
-- 修复 Android 手机端在同一进程内第二次登录时，服务端抢先处理 GameJoin（Opcode 3）恢复流程的问题。
-- 服务端按连接（per-peer）分阶段处理 10 → 11 → 12 入场流程，Event 90 由进图后的流程触发。热修默认生效，保留 PC Steam 重连兼容。
-- 856/856 xUnit 通过，包内自检退出码 0，脱敏扫描 0 命中。
+- 修复 PC Steam（10 参数）和 Android 手机端（9 参数）在同一个服务端进程内二次登录卡在加载界面的问题。
+- 新连接的 GameJoin（Opcode 3）先返回成功，再按顺序等待客户端发出 10 → 11 → 12，收到 12 后发送场景。Event 90 由进图后的请求触发。Opcode 4 保留原有重连恢复路径。
+- PC Steam 加密 UDP 回环验证同进程连续三次登录及进图后移动。使用冻结 R6 包夹具运行的全量 Release xUnit 857/857 通过、0 失败、0 跳过。包内自检退出码 0，清单 23/23 匹配，脱敏扫描 0 命中。
+- R7.2 包级回归仍复现 r7.1 已有的技能 418 命中和 970 起手超时。Steam 和手机的真实登录界面待复验。
 
 ## r7 更新
 
@@ -66,10 +67,10 @@ Steam 零售客户端 `v2.2.8s` 第 12、13 轮实测 Easy 庫斯特从 350,000 
 
 ## 文件校验
 
-ZIP 共 23 个文件，大小为 **44,297,455 字节（42.25 MB）**。SHA-256 为 `a0a5f06138de460a013e8a241b6c1e3434f7b33cd9b734adefa6451f70541413`。
+ZIP 共 23 个文件，大小为 **44,297,878 字节（42.25 MB）**。SHA-256 为 `534357d57ebb77979f6e99852bf54265ab4e7027cc284407535ea6711d648f3c`。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/PACKAGE-MANIFEST.json)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/PACKAGE-MANIFEST.json)
