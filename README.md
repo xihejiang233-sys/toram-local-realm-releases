@@ -1,8 +1,8 @@
 # 托拉姆物语本地世界 · Windows 单机包
 
-**r7（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
+**r7.1（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
 
-[下载 r7 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7) · [r6 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r6) · [r5 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
+[下载 r7.1 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.1) · [r7 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7) · [r6 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r6) · [r5 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
 
 ## 三步快速上手
 
@@ -14,9 +14,15 @@
 
 ## 存档迁移与世界端点
 
-先停服并备份 r2。在 r7 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
+先停服并备份 r2。在 r7.1 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
 
 内置 `tgs01` 至 `tgs40` 范围内的 37 个已配置世界服。`defaults/profiles/` 提供三个可选试跑档，分别为 `phalanx-smoke.json`、`kuzto-boss-smoke.json`、`forest-wolf-smoke.json`。现有 `.avatars.json` 分离式衣柜存档可继续使用。
+
+## r7.1 热修
+
+- 修复 Android 手机端在同一进程内第二次登录时，服务端抢先处理 GameJoin（Opcode 3）恢复流程的问题。
+- 服务端按连接（per-peer）分阶段处理 10 → 11 → 12 入场流程，Event 90 由进图后的流程触发。热修默认生效，保留 PC Steam 重连兼容。
+- 856/856 xUnit 通过，包内自检退出码 0，脱敏扫描 0 命中。
 
 ## r7 更新
 
@@ -28,7 +34,7 @@
 ## Steam 实机记录
 
 - 第 15b 轮验证同图实时换装。第 16 轮记录普通怪普攻击杀、客户端掉落提示和服务端入袋。
-- 第 17 轮使用本次发布包，观察到暴风两次受理、该轮 `action_slot_busy` 为 0、普通怪受击后客户端 HP 下降并有服务端 HP 下降及状态推送，以及日志中脱战每约 3 秒回蓝。
+- 第 17 轮使用 r7 发布包，观察到暴风两次受理、该轮 `action_slot_busy` 为 0、普通怪受击后客户端 HP 下降并有服务端 HP 下降及状态推送，以及日志中脱战每约 3 秒回蓝。
 - 待补验收包括 103/106 的范围多目标击杀、击杀后原生掉落光效时序、同一时点客户端与服务端 HP 数值对照，以及脱战回蓝的同地图截图。第 17 轮为部分通过。
 
 ## r6 更新（r7 延续）
@@ -60,10 +66,10 @@ Steam 零售客户端 `v2.2.8s` 第 12、13 轮实测 Easy 庫斯特从 350,000 
 
 ## 文件校验
 
-ZIP 共 23 个文件，大小为 **44,308,756 字节（42.26 MB）**。SHA-256 为 `16c8b75482330e8f10f0f8740abe5394b6aeede91712d8386626eefb762254fe`。
+ZIP 共 23 个文件，大小为 **44,297,455 字节（42.25 MB）**。SHA-256 为 `a0a5f06138de460a013e8a241b6c1e3434f7b33cd9b734adefa6451f70541413`。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7/PACKAGE-MANIFEST.json)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.1/PACKAGE-MANIFEST.json)
