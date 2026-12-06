@@ -1,22 +1,14 @@
 # 托拉姆物语本地世界 · Windows 单机包
 
-**r7.2（纯 C# 单文件整合包 · Win64）** 让 Steam 版《托拉姆物语》进入由本机服务端运行的单人地图，角色进度保存在本机。服务端为 .NET 8 自包含单文件 EXE，支持 Windows 10/11 x64，无需另装 .NET、PowerShell 7 或 Python。使用 Steam 客户端前请先安装游戏和 Clash Verge。
+**r8-rc2（Windows x64 候选版）** 用于 Steam 版《托拉姆物语》的本地单人游戏。此版修复范围技能漏判副目标，以及多段伤害加成后的击杀结算。
 
-[下载 r7.2 ZIP](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [GitHub Release](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.2) · [r7.1 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7.1) · [r7 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r7) · [r6 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r6) · [r5 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r4 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r4) · [r3 历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r3) · [r2 历史版本（PowerShell）](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r2)
+[下载 r8-rc2 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [候选版说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8-rc2) · [r8 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## 三步快速上手
+## 安装与升级
 
-先把 ZIP 完整解压到可写目录。启用 Clash Verge 的 Rule（规则）模式，并让 TUN 接收游戏 UDP。
+完整解压 ZIP 到可写的新目录，运行 `Play-LocalRealm.cmd`。首次使用请按包内说明配置 Steam 和 Clash Verge。退出时可在启动器中停止服务并恢复官服路由。
 
-1. 双击 `2-启动本地服(自动接入Clash路由与中继).cmd`，等待服务就绪，再从 Steam 启动游戏并照常登录。启动器将指定世界端点的 UDP 流量接入本机 `38180` SOCKS5 UDP 中继。登录和认证继续沿用原代理规则，挂载与恢复时核对并保留 Selector 选中项。
-2. 双击 `3-打开GM控制台与中文物品速查.cmd`，浏览器会打开 `http://127.0.0.1:38181/`。内置 7,059 条物品索引，支持按 ID 或繁简中文名称查询物品与锻晶。需要管理权限的操作使用启动窗口显示的本机 GM 令牌。
-3. 退出游戏后双击 `4-恢复官服路由并停止服务.cmd`。路由恢复后，可再次从 Steam 打开官服。
-
-## 存档迁移与世界端点
-
-先停服并备份 r2。在 r7.2 第一次启动前，将旧包的 `profiles/*.json` 复制到新包的 `profiles/`，包含已有的 `active-profile.json`。保留旧包以便回退。
-
-内置 `tgs01` 至 `tgs40` 范围内的 37 个已配置世界服。`defaults/profiles/` 提供三个可选试跑档，分别为 `phalanx-smoke.json`、`kuzto-boss-smoke.json`、`forest-wolf-smoke.json`。现有 `.avatars.json` 分离式衣柜存档可继续使用。
+升级前请先停服并备份旧目录的 `profiles/`，再将存档复制到新目录的同名位置。
 
 ## r7.2 热修
 
@@ -67,10 +59,10 @@ Steam 零售客户端 `v2.2.8s` 第 12、13 轮实测 Easy 庫斯特从 350,000 
 
 ## 文件校验
 
-ZIP 共 23 个文件，大小为 **44,297,878 字节（42.25 MB）**。SHA-256 为 `534357d57ebb77979f6e99852bf54265ab4e7027cc284407535ea6711d648f3c`。
+r8-rc2 ZIP 共 24 个文件，大小为 **44,671,366 字节**。SHA-256 为 `1a0c77b7a0445b0e5609a1fd65655709fc6b0f4f22f78274e10c599eb7f0582f`。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r7.2/PACKAGE-MANIFEST.json)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/PACKAGE-MANIFEST.json)
