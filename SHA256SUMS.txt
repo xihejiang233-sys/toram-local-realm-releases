@@ -1,0 +1,2 @@
+52ea037415b685d360c3c0a65cda7a70e259f0ba7b946ebd00b8935acc3cbd2f  ToramLocalRealm-CSharp-Win64-AllInOne.zip
+1505e24377fb2f56df3bf23cdab2230d2c19796f006b99098d419c02fe0b4b44  ToramLocalRealm-CSharp-Win64-AllInOne/ToramLocalRealm.Server.exe

@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "runtime": "net8.0/win-x64",
+  "selfContained": true,
+  "singleFile": true,
+  "compression": true,
+  "fileCount": 24,
+  "archive": {
+    "path": "ToramLocalRealm-CSharp-Win64-AllInOne.zip",
+    "bytes": 44603827,
+    "sha256": "52ea037415b685d360c3c0a65cda7a70e259f0ba7b946ebd00b8935acc3cbd2f"
+  },
+  "files": [
+    {
+      "path": "1-启动本地服(纯本地回环).cmd",
+      "bytes": 347,
+      "sha256": "ca6938f9738f044f0a39b5edf6d9a8240db24317e885b2b60de7a38977714b2e"
+    },
+    {
+      "path": "2-启动本地服(自动接入Clash路由与中继).cmd",
+      "bytes": 370,
+      "sha256": "0a1c15f8fe314e927cdf022cb62f702cb76a788dd81ceee11213d3c7849a9355"
+    },
+    {
+      "path": "3-打开GM控制台与中文物品速查.cmd",
+      "bytes": 348,
+      "sha256": "751bcaa1d70ba8cc24be475cbec6d0d16ed95d2d08efcc2f25ce23c28c1f5d1d"
+    },
+    {
+      "path": "4-恢复官服路由并停止服务.cmd",
+      "bytes": 345,
+      "sha256": "3d19c69030847fe758fd86075e11239a6fc16156eef4114e2b955a292cd131c0"
+    },
+    {
+      "path": "5-离线自检与存档校验.cmd",
+      "bytes": 351,
+      "sha256": "89f7376797e6a9b8c7adda979c6a83cef218dfe0fdb3f9b20ecdda04011c837e"
+    },
+    {
+      "path": "README-开箱即用与迁移说明.md",
+      "bytes": 7322,
+      "sha256": "6cf4bcb312723eb43c6ab333de3702ca0434939b883a45f12292d17cf8c082b6"
+    },
+    {
+      "path": "ToramLocalRealm.Server.exe",
+      "bytes": 50018019,
+      "sha256": "1505e24377fb2f56df3bf23cdab2230d2c19796f006b99098d419c02fe0b4b44"
+    },
+    {
+      "path": "config/realm-settings.json",
+      "bytes": 1099,
+      "sha256": "c3fcf45267e4e0e7f79a32864054c6a3686d19e802af4c92c2fbf3798833807f"
+    },
+    {
+      "path": "defaults/profiles/demo-lv160.json",
+      "bytes": 9918,
+      "sha256": "51fc9ea9fd69ff3f710a85209ce56aefe1d9e578eb6c2b39dc0c2b9d923d8b0f"
+    },
+    {
+      "path": "defaults/profiles/explorer-lv27.json",
+      "bytes": 1731,
+      "sha256": "8fcca5e8e758d31910b8877be1d8b6af7fba0eab3677b5fe6592874a8b75991d"
+    },
+    {
+      "path": "defaults/profiles/forest-wolf-smoke.json",
+      "bytes": 1952,
+      "sha256": "9f3b8b97f6fa473018434a514ab078a59c7d9d843996a38a63e636c3ae336453"
+    },
+    {
+      "path": "defaults/profiles/grimoire-blade-lv320.json",
+      "bytes": 3188,
+      "sha256": "58557ec2c99f89b5fd0caa08c98b2b3ebd21bdc92dddd28ba652d4a1df018e4c"
+    },
+    {
+      "path": "defaults/profiles/kuzto-boss-smoke.json",
+      "bytes": 3490,
+      "sha256": "39f2339bea9a91a6f3ab0feb1a4e67fe63d62674ba6b07d4f9985ce97b036ae7"
+    },
+    {
+      "path": "defaults/profiles/phalanx-smoke.json",
+      "bytes": 1852,
+      "sha256": "f36a3880dd1ecfc23fa1a063920f17837b7b0365f43d77fd2d35bd68e1b597b8"
+    },
+    {
+      "path": "defaults/profiles/starter.json",
+      "bytes": 3000,
+      "sha256": "b0299529f13d09b30c6dd0a1a451709728ff716570cd64d0b94d75635452985a"
+    },
+    {
+      "path": "gm-api.cmd",
+      "bytes": 179,
+      "sha256": "88307d5a09465b469a844b7c7818772babf16e676e0ee3aabc308e9e72445e65"
+    },
+    {
+      "path": "gm-api.ps1",
+      "bytes": 2709,
+      "sha256": "c98edd691d3270da1ca522683912c13480e1202d51f043bd2cf1a2efe10f79fa"
+    },
+    {
+      "path": "profiles/README-旧存档放在这里.txt",
+      "bytes": 233,
+      "sha256": "84bd3cea090e64c1733ae4ddd931c343f6de419a8d093f4bd7201d50daee66dc"
+    },
+    {
+      "path": "self-check.cmd",
+      "bytes": 351,
+      "sha256": "89f7376797e6a9b8c7adda979c6a83cef218dfe0fdb3f9b20ecdda04011c837e"
+    },
+    {
+      "path": "start-clash-bg.cmd",
+      "bytes": 347,
+      "sha256": "de0eb949fff30ff52e7c310d417520cbbb960f0cc6449c68b242126496346b4b"
+    },
+    {
+      "path": "start-clash-bg.ps1",
+      "bytes": 2835,
+      "sha256": "5aa99f2259609919af0a0c923db2e87f647acaf3b2564273e7ec8853a559a5e0"
+    },
+    {
+      "path": "start-clash.cmd",
+      "bytes": 370,
+      "sha256": "0a1c15f8fe314e927cdf022cb62f702cb76a788dd81ceee11213d3c7849a9355"
+    },
+    {
+      "path": "start-local.cmd",
+      "bytes": 347,
+      "sha256": "ca6938f9738f044f0a39b5edf6d9a8240db24317e885b2b60de7a38977714b2e"
+    },
+    {
+      "path": "stop-restore.cmd",
+      "bytes": 345,
+      "sha256": "3d19c69030847fe758fd86075e11239a6fc16156eef4114e2b955a292cd131c0"
+    }
+  ]
+}

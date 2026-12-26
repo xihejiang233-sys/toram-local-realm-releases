@@ -1,14 +1,37 @@
-# 托拉姆物语本地世界 · Windows 单机包
+# 托拉姆物语本地世界 · Windows x64
 
-**r8-rc2（Windows x64 候选版）** 用于 Steam 版《托拉姆物语》的本地单人游戏。此版修复范围技能漏判副目标，以及多段伤害加成后的击杀结算。
+**Toram Local Realm r9** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r8-rc2 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [候选版说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8-rc2) · [r8 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r8 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## 安装与升级
+## r9 · Windows x64 正式版
 
-完整解压 ZIP 到可写的新目录，运行 `Play-LocalRealm.cmd`。首次使用请按包内说明配置 Steam 和 Clash Verge。退出时可在启动器中停止服务并恢复官服路由。
+- **角色与工坊**　能力和技能重置、抽取接入原生露珠通道 `1000040–1000044`，其中 `1000041` 用于抽取。炼金工坊支持装备外观与染色合成。锻冶、炼金、驯兽 3 棵生产技能树共 45 招。
+- **战斗与队伍**　63 个 Boss 房间共 172 个可破坏部位，胜利结算用 17 个字段键呈现四项排名。补齐 157 条托环规则。四人队伍可带 2 名佣兵（含 1 名伙伴）和 1 只宠物，支持宠物训练与融合。
+- **家园与社交**　可布置家园、种植并制作 39 道 Lv1–10 料理。支持多人公会与酒馆、好友与拉黑、四频道聊天。交易双方的物品变更原子提交，防止重复刷物。
+- **同图联机**　同一宿主支持多名玩家同图移动、组队战斗和挑战 Boss（`Event 170`、`120/123/132`）。默认只监听本机回环，局域网联机需显式启用 `--allow-lan-listen` 并指定本机私有地址。
+- **存档与停服**　按玩家隔离存档，原子写入并保留多代快照用于灾备。修复停服时 UDP 接收被取消可能中断后续刷盘的问题。
 
-升级前请先停服并备份旧目录的 `profiles/`，再将存档复制到新目录的同名位置。
+## 实测范围
+
+- 无过滤 Release 全量回归 **3,593/3,593** 通过，含当前包的 M5 **4/4**，失败和跳过均为 0。
+- Steam 原版 `buildid 27398973` 已实机进图 `20700`、移动并击杀普通怪。服务端日志确认 `Event 26 → Event 7`，经验增加、掉落入包与背包记录相符。停服后官服路由比对项 100% 恢复（`allMatch=true`）。
+- 本轮未完整拍到死亡与掉落动画。跨图、冷启保档、多人联机、家园料理等由离线或回环回归覆盖，未做对应的实机复验。Android 端未复验。包内说明写于实测前。
+
+## 安装与校验
+
+先停服并完整备份旧目录，保留 `state/` 和 `profiles/`。把 ZIP 完整解压到可写的新目录，按包内说明运行 `self-check.cmd` 和对应的启动脚本。前置登录与认证仍需官方服务。
+
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，24 个文件，**44,603,827 字节**（`44603827`）
+- SHA-256 为 `52ea037415b685d360c3c0a65cda7a70e259f0ba7b946ebd00b8935acc3cbd2f`
+
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
+```
+
+按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
 
 ## r7.2 热修
 
@@ -24,7 +47,7 @@
 - **实机反馈修复。** 普攻仍在收尾时允许技能起手，修复 `action_slot_busy`。普通怪有效受击 `incoming_hit` 结算后发送 HP 更新。
 - **自动化。** 852/852 xUnit 通过，包内自检退出码 0。
 
-## Steam 实机记录
+## r7 Steam 实机记录
 
 - 第 15b 轮验证同图实时换装。第 16 轮记录普通怪普攻击杀、客户端掉落提示和服务端入袋。
 - 第 17 轮使用 r7 发布包，观察到暴风两次受理、该轮 `action_slot_busy` 为 0、普通怪受击后客户端 HP 下降并有服务端 HP 下降及状态推送，以及日志中脱战每约 3 秒回蓝。
@@ -56,13 +79,3 @@ r6 新功能已通过单元测试与 UDP 回环验证。实时武器换模与掉
 Steam 零售客户端 `v2.2.8s` 第 14 轮实测能力点分配、保存非空连击、标签 `2` 降低连击第二段的 MP 消耗、Lv320 命运单放、脱战 MP 条上涨、普攻回蓝、普通怪击杀和冷启动后读取已保存的连击与 EXP。命运作为连击步骤已通过自动化测试。HP 受伤与恢复的 HUD 显示、技能点分配和低 MP 的冷读仍待实机验证。
 
 Steam 零售客户端 `v2.2.8s` 第 12、13 轮实测 Easy 庫斯特从 350,000 HP 自然击杀至 0，服务端记录胜利退出，第 13 轮看到 `00:02:56` 通关记录并自动回到广场。第 12 轮普通怪实测 7 次命中各回复 39 MP，拾取掉落，并在约 14 秒的同镜头采样看到首只怪物模型消失，随后可移动和继续战斗。排名和奖励界面仍待验证。
-
-## 文件校验
-
-r8-rc2 ZIP 共 24 个文件，大小为 **44,671,366 字节**。SHA-256 为 `1a0c77b7a0445b0e5609a1fd65655709fc6b0f4f22f78274e10c599eb7f0582f`。
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
-```
-
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r8-rc2/PACKAGE-MANIFEST.json)
