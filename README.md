@@ -1,10 +1,40 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.1** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r8 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r8) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.1 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.1) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9 · Windows x64 正式版
+## r9.1 · Windows x64 正式版
+
+- **战斗与连击**　修正魔法炮在连击起手、中段蓄力和尾段发射时的结算。迟到或重复的确认不会重复扣费或造成二次伤害。修正野外首领与普通怪混合命中时的范围伤害和死亡通知顺序。
+- **技能与换装**　分离角色和宠物技能。换武器时校验主副手搭配，防止同一件装备同时占用多个槽位。
+- **多人和场景**　修复访客移动、传送和队伍显示。家园与公会酒馆独立加载，离开时回到原地图。新档默认使用 Lv320 战斗模板，升级前请备份旧存档。
+
+## 实测范围
+
+- 发布前无过滤 Release 回归 **3,770/3,770**，含 M5 **13/13**。失败、跳过、错误与警告均为 0。
+- 本次从最终提交重新封包并通过 Win64 解压自检。回归覆盖服务端、协议与存档。r9.1 尚未进行 Steam、Android 或云端真实客户端复验，连击图标、混合目标清场画面、家园和酒馆显示仍待实测。
+
+## 安装与校验
+
+先停服并完整备份旧目录。将 ZIP 解压到可写的新目录，按包内说明执行 `self-check.cmd`。游戏前置登录和认证仍依赖官方服务。
+
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，25 个文件，**44,629,745 字节**（`44629745`）
+- SHA-256 为 `f436b1b8d114284189d3230f678e17691f98593a67f802e066e111ca9cbcbef1`
+
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
+```
+
+按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
+
+## r9 历史版本
+
+[下载 r9](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9)
+
+### r9 · Windows x64 正式版
 
 - **角色与工坊**　能力和技能重置、抽取接入原生露珠通道 `1000040–1000044`，其中 `1000041` 用于抽取。炼金工坊支持装备外观与染色合成。锻冶、炼金、驯兽 3 棵生产技能树共 45 招。
 - **战斗与队伍**　63 个 Boss 房间共 172 个可破坏部位，胜利结算用 17 个字段键呈现四项排名。补齐 157 条托环规则。四人队伍可带 2 名佣兵（含 1 名伙伴）和 1 只宠物，支持宠物训练与融合。
@@ -12,26 +42,11 @@
 - **同图联机**　同一宿主支持多名玩家同图移动、组队战斗和挑战 Boss（`Event 170`、`120/123/132`）。默认只监听本机回环，局域网联机需显式启用 `--allow-lan-listen` 并指定本机私有地址。
 - **存档与停服**　按玩家隔离存档，原子写入并保留多代快照用于灾备。修复停服时 UDP 接收被取消可能中断后续刷盘的问题。
 
-## 实测范围
+### r9 实测范围
 
 - 无过滤 Release 全量回归 **3,593/3,593** 通过，含当前包的 M5 **4/4**，失败和跳过均为 0。
 - Steam 原版 `buildid 27398973` 已实机进图 `20700`、移动并击杀普通怪。服务端日志确认 `Event 26 → Event 7`，经验增加、掉落入包与背包记录相符。停服后官服路由比对项 100% 恢复（`allMatch=true`）。
 - 本轮未完整拍到死亡与掉落动画。跨图、冷启保档、多人联机、家园料理等由离线或回环回归覆盖，未做对应的实机复验。Android 端未复验。包内说明写于实测前。
-
-## 安装与校验
-
-先停服并完整备份旧目录，保留 `state/` 和 `profiles/`。把 ZIP 完整解压到可写的新目录，按包内说明运行 `self-check.cmd` 和对应的启动脚本。前置登录与认证仍需官方服务。
-
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，24 个文件，**44,603,827 字节**（`44603827`）
-- SHA-256 为 `52ea037415b685d360c3c0a65cda7a70e259f0ba7b946ebd00b8935acc3cbd2f`
-
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
-```
-
-按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
 
 ## r7.2 热修
 
