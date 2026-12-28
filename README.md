@@ -1,36 +1,45 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9.3** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.4** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9.3 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.3) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9.2 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.2) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.4 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.4/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [双行校验表](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.4/SHA256SUMS.txt) · [版本说明与清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.4) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9.3 · Windows x64 正式版
+## r9.4 · Windows x64 正式版
+
+- **公会**　修复公会菜单 Event 43，调整酒馆进出、成员日期显示和冷登录时的公会信息同步。
+- **秘密基地**　支持进入改造模式、零转向摆放及移动家具，接通建材和家具库存、制作、摆放与收回。基地变更写入失败时回滚，补齐流浪宠物的基础交互。
+- **主线与活动**　同步角色和账号主线进度，去除 135 的硬上限。Event 103 活动列表默认启用 `[3, 26]`。
+
+## 实测范围
+
+离线回归 **3,855/3,855** 通过，失败、跳过、警告与错误均为 0。Win64 解压自检通过，26 个文件与清单一致。复建使用最终源码和原包版本标记，EXE 逐字节一致。
+
+Steam 和 Android 真机尚待复验。第 16 章红龙的热更新进度门槛、索菲亚圣诞传送门的热更新条件、部分热更新家具配方和宠物外观仍待实机确认。前置登录与认证仍依赖官方服务。
+
+## 安装与校验
+
+先停服并备份整个目录。将新包解压到新的可写目录，运行 `self-check.cmd`。迁移时一并恢复同一时点的 profiles、players、state 和配置，保留人物与交易账本的一致性。
+
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip` 共 44,666,123 字节，42.60 MB。
+- SHA-256 为 `4b3b782a730f4a924af493b8941f9d075cd8c5570ae3de2bbc2af697e3aa8c83`。
+- `SHA256SUMS.txt` 列出 ZIP 和 EXE 的摘要，另附单行校验文件及逐文件清单。
+
+## r9.3 历史版本
+
+[下载 r9.3](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.3)
+
+### r9.3 · Windows x64 正式版
 
 - **秘密基地**　修复主人身份识别和编辑权限。主人可以扩地、调整隔间并保存外观，访客可以参观和用餐。
 - **圣诞活动**　默认启用活动状态，新增索菲亚街道与圣诞活动地图的往返入口。可将 activeEvents 设为空数组后重启关闭。
 - **公会与酒馆**　支持在游戏内创建公会、邀请成员、调整职务、发布公告和进出酒馆。默认免团结之证，客户端仍可能检查道具。成员刷新公告板或重新登录可读公告。
 - **寄售交易板**　沿用官服交易板界面，在本服检索、购买、寄售、撤回和领取货款。启动时自动补货 **33 条**，含 **18 件精选装备、9 组锻晶、5 组素材和 1 份团结之证**。账本损坏时先校验备份与玩家快照，校验失败会中止启动并保留文件。交易仅在本服共享。
 
-## 实测范围
+### r9.3 实测范围
 
 发布前无过滤 Release 回归 **3,822/3,822**，含 M5 **13/13**，失败、跳过、错误和警告均为 0。最终提交重新封包后复测 M5 **13/13** 和 r9.3 专项 **26/26**，Win64 解压自检通过。测试覆盖服务端封包、权限、回环连接、寄售账本恢复与合成存档。
 
 Steam、Android 真机及远端双人联机尚未复验。活动入口显示、落点碰撞、NPC 剧情和基地渲染仍待实机核验。未覆盖跨服交易、星石与宠物寄售。前置登录和认证仍依赖官方服务。
-
-## 安装与校验
-
-停服后备份整个旧目录，解压到新的可写目录，运行 `self-check.cmd`。迁移时一并恢复同一时间的 profiles、players、state 和配置，避免人物与寄售账本错配。
-
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，26 个文件，**44,660,596 字节**（42.59 MB）
-- SHA-256 为 `a1ec6c6b435724dd2945567267e8da88123230656c2ccb7580a795be3eeb3616`
-
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
-```
-
-按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
 
 ## r9.2 历史版本
 
