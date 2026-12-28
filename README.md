@@ -1,35 +1,52 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9.2** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.3** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9.2 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.2) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9.1 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.1) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.3 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.3) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9.2 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.2) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9.2 · Windows x64 正式版
+## r9.3 · Windows x64 正式版
 
-- **首次建角**　新账号首次进入可捏脸、取名，建角即满级 Lv325。默认开放 26 个角色槽，已有角色和进度保留。
-- **背包与仓库**　三类背包各有 100 格。零售版仓库按 A–Z 分为 26 箱，每箱 200 格，共 5,200 格。旧仓库会分页，存取写盘失败时保留原数据。
-- **满资源新号**　首次初始化发放 999,999,999 金币、9,999 露珠和 9,999 免费 Orb，并配置素材、料理和家园。重登不会重复发放，旧档不会自动补满。
+- **秘密基地**　修复主人身份识别和编辑权限。主人可以扩地、调整隔间并保存外观，访客可以参观和用餐。
+- **圣诞活动**　默认启用活动状态，新增索菲亚街道与圣诞活动地图的往返入口。可将 activeEvents 设为空数组后重启关闭。
+- **公会与酒馆**　支持在游戏内创建公会、邀请成员、调整职务、发布公告和进出酒馆。默认免团结之证，客户端仍可能检查道具。成员刷新公告板或重新登录可读公告。
+- **寄售交易板**　沿用官服交易板界面，在本服检索、购买、寄售、撤回和领取货款。启动时自动补货 **33 条**，含 **18 件精选装备、9 组锻晶、5 组素材和 1 份团结之证**。账本损坏时先校验备份与玩家快照，校验失败会中止启动并保留文件。交易仅在本服共享。
 
 ## 实测范围
 
-发布前无过滤 Release 回归 **3,795/3,795**，含 M5 **13/13**，失败、跳过、错误和警告均为 0。最终提交重新封包后，独立复测 M5 **13/13**、r9.2 专项 **25/25**，Win64 解压自检通过。覆盖服务端、合成存档、仓储回滚、加密回环和冷启动。
+发布前无过滤 Release 回归 **3,822/3,822**，含 M5 **13/13**，失败、跳过、错误和警告均为 0。最终提交重新封包后复测 M5 **13/13** 和 r9.3 专项 **26/26**，Win64 解压自检通过。测试覆盖服务端封包、权限、回环连接、寄售账本恢复与合成存档。
 
-Steam 和 Android 真机上的捏脸、中文名重登、非空箱显示与断线重连尚未验收。云档扩容只验证了合成副本，未操作生产云档。游戏前置登录和认证仍依赖官方服务。
+Steam、Android 真机及远端双人联机尚未复验。活动入口显示、落点碰撞、NPC 剧情和基地渲染仍待实机核验。未覆盖跨服交易、星石与宠物寄售。前置登录和认证仍依赖官方服务。
 
 ## 安装与校验
 
-先停服并备份整个旧目录，解压到新的可写目录，运行 `self-check.cmd`。旧档迁移与扩容请按随包说明操作。
+停服后备份整个旧目录，解压到新的可写目录，运行 `self-check.cmd`。迁移时一并恢复同一时间的 profiles、players、state 和配置，避免人物与寄售账本错配。
 
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，26 个文件，**44,637,914 字节**（`44637914`）
-- SHA-256 为 `e10a386355a55e0e232260abf5d570615ee47d698cbbbcf098eb215c1dcb972a`
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，26 个文件，**44,660,596 字节**（42.59 MB）
+- SHA-256 为 `a1ec6c6b435724dd2945567267e8da88123230656c2ccb7580a795be3eeb3616`
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.3/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
 按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
+
+## r9.2 历史版本
+
+[下载 r9.2](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.2)
+
+### r9.2 · Windows x64 正式版
+
+- **首次建角**　新账号首次进入可捏脸、取名，建角即满级 Lv325。默认开放 26 个角色槽，已有角色和进度保留。
+- **背包与仓库**　三类背包各有 100 格。零售版仓库按 A–Z 分为 26 箱，每箱 200 格，共 5,200 格。旧仓库会分页，存取写盘失败时保留原数据。
+- **满资源新号**　首次初始化发放 999,999,999 金币、9,999 露珠和 9,999 免费 Orb，并配置素材、料理和家园。重登不会重复发放，旧档不会自动补满。
+
+### r9.2 实测范围
+
+发布前无过滤 Release 回归 **3,795/3,795**，含 M5 **13/13**，失败、跳过、错误和警告均为 0。最终提交重新封包后，独立复测 M5 **13/13**、r9.2 专项 **25/25**，Win64 解压自检通过。覆盖服务端、合成存档、仓储回滚、加密回环和冷启动。
+
+Steam 和 Android 真机上的捏脸、中文名重登、非空箱显示与断线重连尚未验收。云档扩容只验证了合成副本，未操作生产云档。游戏前置登录和认证仍依赖官方服务。
 
 ## r9.1 历史版本
 
