@@ -4,11 +4,11 @@
     "selfContained":  true,
     "singleFile":  true,
     "compression":  true,
-    "fileCount":  25,
+    "fileCount":  26,
     "archive":  {
                     "path":  "ToramLocalRealm-CSharp-Win64-AllInOne.zip",
-                    "bytes":  44629745,
-                    "sha256":  "f436b1b8d114284189d3230f678e17691f98593a67f802e066e111ca9cbcbef1"
+                    "bytes":  44637914,
+                    "sha256":  "e10a386355a55e0e232260abf5d570615ee47d698cbbbcf098eb215c1dcb972a"
                 },
     "files":  [
                   {
@@ -38,18 +38,18 @@
                   },
                   {
                       "path":  "README-开箱即用与迁移说明.md",
-                      "bytes":  11551,
-                      "sha256":  "89008d010fe2861f32028de0369ffa3151c95f463862c19d079f46efe4fbb3a4"
+                      "bytes":  14736,
+                      "sha256":  "33cadad413f9865c217a5654f42dff9aea069fe5c6d80cd0b4b1767d20236b2a"
                   },
                   {
                       "path":  "ToramLocalRealm.Server.exe",
-                      "bytes":  50047781,
-                      "sha256":  "d3b3e9d95943fbc3b0141798b2196022b7fe6c918881328b7cc8121895a0c3d3"
+                      "bytes":  50053631,
+                      "sha256":  "64f1ec29ce956700e8c3b63648bda31efa7992fd0c336b9792c758bb6ea94b42"
                   },
                   {
                       "path":  "config/realm-settings.json",
                       "bytes":  1223,
-                      "sha256":  "c2f1fb38a06bebbfb22caa6e51ff944148b01b0908d35998432109c28045b0bd"
+                      "sha256":  "cd85800d1141f43a96504d348b4dd24048ec3b370f40dd36b4499bff734ebc1f"
                   },
                   {
                       "path":  "defaults/profiles/combat-lv320.json",
@@ -70,6 +70,11 @@
                       "path":  "defaults/profiles/forest-wolf-smoke.json",
                       "bytes":  1952,
                       "sha256":  "9f3b8b97f6fa473018434a514ab078a59c7d9d843996a38a63e636c3ae336453"
+                  },
+                  {
+                      "path":  "defaults/profiles/fresh-avatar.json",
+                      "bytes":  565,
+                      "sha256":  "6c024b0ecade277656c86299e765e175031cbd7703114e64fe59457adb7bad39"
                   },
                   {
                       "path":  "defaults/profiles/grimoire-blade-lv320.json",
@@ -103,8 +108,8 @@
                   },
                   {
                       "path":  "profiles/README-旧存档放在这里.txt",
-                      "bytes":  233,
-                      "sha256":  "84bd3cea090e64c1733ae4ddd931c343f6de419a8d093f4bd7201d50daee66dc"
+                      "bytes":  450,
+                      "sha256":  "021ee11dacd37b36b9b1b362638e5ac49c0b72d4682de9578b0c163c21b5d0e8"
                   },
                   {
                       "path":  "self-check.cmd",

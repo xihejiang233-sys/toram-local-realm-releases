@@ -1,34 +1,50 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9.1** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.2** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9.1 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.1) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.2 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [版本说明与校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.2) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [r9.1 正式版](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.1) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9.1 · Windows x64 正式版
+## r9.2 · Windows x64 正式版
 
-- **战斗与连击**　修正魔法炮在连击起手、中段蓄力和尾段发射时的结算。迟到或重复的确认不会重复扣费或造成二次伤害。修正野外首领与普通怪混合命中时的范围伤害和死亡通知顺序。
-- **技能与换装**　分离角色和宠物技能。换武器时校验主副手搭配，防止同一件装备同时占用多个槽位。
-- **多人和场景**　修复访客移动、传送和队伍显示。家园与公会酒馆独立加载，离开时回到原地图。新档默认使用 Lv320 战斗模板，升级前请备份旧存档。
+- **首次建角**　新账号首次进入可捏脸、取名，建角即满级 Lv325。默认开放 26 个角色槽，已有角色和进度保留。
+- **背包与仓库**　三类背包各有 100 格。零售版仓库按 A–Z 分为 26 箱，每箱 200 格，共 5,200 格。旧仓库会分页，存取写盘失败时保留原数据。
+- **满资源新号**　首次初始化发放 999,999,999 金币、9,999 露珠和 9,999 免费 Orb，并配置素材、料理和家园。重登不会重复发放，旧档不会自动补满。
 
 ## 实测范围
 
-- 发布前无过滤 Release 回归 **3,770/3,770**，含 M5 **13/13**。失败、跳过、错误与警告均为 0。
-- 本次从最终提交重新封包并通过 Win64 解压自检。回归覆盖服务端、协议与存档。r9.1 尚未进行 Steam、Android 或云端真实客户端复验，连击图标、混合目标清场画面、家园和酒馆显示仍待实测。
+发布前无过滤 Release 回归 **3,795/3,795**，含 M5 **13/13**，失败、跳过、错误和警告均为 0。最终提交重新封包后，独立复测 M5 **13/13**、r9.2 专项 **25/25**，Win64 解压自检通过。覆盖服务端、合成存档、仓储回滚、加密回环和冷启动。
+
+Steam 和 Android 真机上的捏脸、中文名重登、非空箱显示与断线重连尚未验收。云档扩容只验证了合成副本，未操作生产云档。游戏前置登录和认证仍依赖官方服务。
 
 ## 安装与校验
 
-先停服并完整备份旧目录。将 ZIP 解压到可写的新目录，按包内说明执行 `self-check.cmd`。游戏前置登录和认证仍依赖官方服务。
+先停服并备份整个旧目录，解压到新的可写目录，运行 `self-check.cmd`。旧档迁移与扩容请按随包说明操作。
 
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，25 个文件，**44,629,745 字节**（`44629745`）
-- SHA-256 为 `f436b1b8d114284189d3230f678e17691f98593a67f802e066e111ca9cbcbef1`
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip`，26 个文件，**44,637,914 字节**（`44637914`）
+- SHA-256 为 `e10a386355a55e0e232260abf5d570615ee47d698cbbbcf098eb215c1dcb972a`
 
-[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.1/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
+[SHA-256 校验文件](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/ToramLocalRealm-CSharp-Win64-AllInOne.zip.sha256) · [包内文件清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.2/PACKAGE-MANIFEST.json) · [ZIP 与 EXE 校验表](SHA256SUMS.txt)
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ToramLocalRealm-CSharp-Win64-AllInOne.zip
 ```
 
 按包内说明选择 `start-local.cmd`（纯本地回环）或 `start-clash.cmd`（已有 Clash Verge 环境）。退出时运行 `stop-restore.cmd` 恢复官服路由并停止服务。r2 角色迁移请参照包内说明，在新目录第一次启动前复制旧角色文件。
+
+## r9.1 历史版本
+
+[下载 r9.1](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.1)
+
+### r9.1 · Windows x64 正式版
+
+- **战斗与连击**　修正魔法炮在连击起手、中段蓄力和尾段发射时的结算。迟到或重复的确认不会重复扣费或造成二次伤害。修正野外首领与普通怪混合命中时的范围伤害和死亡通知顺序。
+- **技能与换装**　分离角色和宠物技能。换武器时校验主副手搭配，防止同一件装备同时占用多个槽位。
+- **多人和场景**　修复访客移动、传送和队伍显示。家园与公会酒馆独立加载，离开时回到原地图。新档默认使用 Lv320 战斗模板，升级前请备份旧存档。
+
+### r9.1 实测范围
+
+- 发布前无过滤 Release 回归 **3,770/3,770**，含 M5 **13/13**。失败、跳过、错误与警告均为 0。
+- 本次从最终提交重新封包并通过 Win64 解压自检。回归覆盖服务端、协议与存档。r9.1 尚未进行 Steam、Android 或云端真实客户端复验，连击图标、混合目标清场画面、家园和酒馆显示仍待实测。
 
 ## r9 历史版本
 
