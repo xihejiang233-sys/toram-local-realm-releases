@@ -1,28 +1,46 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9.4** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.5** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9.4 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.4/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [双行校验表](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.4/SHA256SUMS.txt) · [版本说明与清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.4) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.5 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.5/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [双行校验表](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.5/SHA256SUMS.txt) · [版本说明与清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9.4 · Windows x64 正式版
+## r9.5 · Windows x64 正式版
 
-- **公会**　修复公会菜单 Event 43，调整酒馆进出、成员日期显示和冷登录时的公会信息同步。
-- **秘密基地**　支持进入改造模式、零转向摆放及移动家具，接通建材和家具库存、制作、摆放与收回。基地变更写入失败时回滚，补齐流浪宠物的基础交互。
-- **主线与活动**　同步角色和账号主线进度，去除 135 的硬上限。Event 103 活动列表默认启用 `[3, 26]`。
+- **马奇史东之路**　补齐 `178/3~6` 的活动脚本交互，登记 50 个活动场景 ID。并发更新时旧快照保持不变，按账号和活动保留最近三个旧版本供读取，拒绝降版写入。
+- **圣诞活动**　注册 54 个脚本地图，主客端共用 `opcode=24` 路由。目标未知时，带有效来源位置、身份匹配的请求可回到原场景，减少切图卡死。旧式简包仍有条件限制。
+- **秘密基地**　修复普通素材制作后的余额快照。181 个模板逐一验证扣料与余额，增加写盘和回滚同时失败时的事务恢复、冷启动保护。
+- **自动炮台防卫线**　修正入口落点。另在源码工具中增加全图离线批量审计，扫描 357 个包、816 个地图 ID、691 条传送边。113 组地图对按来源选取专用落点，这个数字不代表已实测的卡点数量。
+- **Boss 房**　新增龍人之喉護衛魔像等 16 个本地房间定义，补全部位破坏绑定、组队准备状态与选房编号校验。79 个可达房间通过离线全链路回归。部分房间仍使用本地单体规则。
 
 ## 实测范围
 
-离线回归 **3,855/3,855** 通过，失败、跳过、警告与错误均为 0。Win64 解压自检通过，26 个文件与清单一致。复建使用最终源码和原包版本标记，EXE 逐字节一致。
+离线测试 **3,899/3,899** 通过，失败、跳过、警告、错误均为 0。Win64 解压自检通过，26 个文件与清单一致。按原包版本标记复建，EXE 与 5 个项目程序集逐字节一致。
 
-Steam 和 Android 真机尚待复验。第 16 章红龙的热更新进度门槛、索菲亚圣诞传送门的热更新条件、部分热更新家具配方和宠物外观仍待实机确认。前置登录与认证仍依赖官方服务。
+Steam、Android 真机、跨设备组队和弱网切图待验。资源金库缺少 `Field_906`，活动入口与场景加载需客户端确认。现有资源没有原始碰撞几何，离线落点审计无法确认所有位置都可通行。護衛魔像本地使用 Lv232，画面建议 Lv229，原版房号和数值仍待核对。前置登录与认证仍需官方服务。
 
 ## 安装与校验
 
 先停服并备份整个目录。将新包解压到新的可写目录，运行 `self-check.cmd`。迁移时一并恢复同一时点的 profiles、players、state 和配置，保留人物与交易账本的一致性。
 
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip` 共 44,666,123 字节，42.60 MB。
-- SHA-256 为 `4b3b782a730f4a924af493b8941f9d075cd8c5570ae3de2bbc2af697e3aa8c83`。
+- `ToramLocalRealm-CSharp-Win64-AllInOne.zip` 共 44,674,950 字节，42.61 MB。
+- SHA-256 为 `366b3cce24f7b539043ed10d4895c4d2e9c365c90ce4e78904fac129b53c1208`。
 - `SHA256SUMS.txt` 列出 ZIP 和 EXE 的摘要，另附单行校验文件及逐文件清单。
+
+## r9.4 历史版本
+
+[下载 r9.4](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.4)
+
+### r9.4 · Windows x64 正式版
+
+- **公会**　修复公会菜单 Event 43，调整酒馆进出、成员日期显示和冷登录时的公会信息同步。
+- **秘密基地**　支持进入改造模式、零转向摆放及移动家具，接通建材和家具库存、制作、摆放与收回。基地变更写入失败时回滚，补齐流浪宠物的基础交互。
+- **主线与活动**　同步角色和账号主线进度，去除 135 的硬上限。Event 103 活动列表默认启用 `[3, 26]`。
+
+### r9.4 实测范围
+
+离线回归 **3,855/3,855** 通过，失败、跳过、警告与错误均为 0。Win64 解压自检通过，26 个文件与清单一致。复建使用最终源码和原包版本标记，EXE 逐字节一致。
+
+Steam 和 Android 真机尚待复验。第 16 章红龙的热更新进度门槛、索菲亚圣诞传送门的热更新条件、部分热更新家具配方和宠物外观仍待实机确认。前置登录与认证仍依赖官方服务。
 
 ## r9.3 历史版本
 
