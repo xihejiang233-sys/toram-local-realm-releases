@@ -1,30 +1,30 @@
 # 托拉姆物语本地世界 · Windows x64
 
-**Toram Local Realm r9.5** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
+**Toram Local Realm r9.6** 是面向 Steam 版《托拉姆物语》的 C# 单文件本地服。默认在本机运行，也支持在可信局域网内连接同一宿主。
 
-[下载 r9.5 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.5/ToramLocalRealm-CSharp-Win64-AllInOne.zip) · [双行校验表](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.5/SHA256SUMS.txt) · [版本说明与清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.5) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
+[下载 r9.6 整合包](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.6/ToramLocalRealm-Win64-r9.6.zip) · [双行校验表](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/download/r9.6/SHA256SUMS.txt) · [版本说明与清单](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.6) · [羽毛杯下载页](https://feathercup.pages.dev/downloads) · [全部历史版本](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases)
 
-## r9.5 · Windows x64 正式版
+## r9.6 · Windows x64 正式版
 
-- **马奇史东之路**　补齐 `178/3~6` 的活动脚本交互，登记 50 个活动场景 ID。并发更新时旧快照保持不变，按账号和活动保留最近三个旧版本供读取，拒绝降版写入。
-- **圣诞活动**　注册 54 个脚本地图，主客端共用 `opcode=24` 路由。目标未知时，带有效来源位置、身份匹配的请求可回到原场景，减少切图卡死。旧式简包仍有条件限制。
-- **秘密基地**　修复普通素材制作后的余额快照。181 个模板逐一验证扣料与余额，增加写盘和回滚同时失败时的事务恢复、冷启动保护。
-- **自动炮台防卫线**　修正入口落点。另在源码工具中增加全图离线批量审计，扫描 357 个包、816 个地图 ID、691 条传送边。113 组地图对按来源选取专用落点，这个数字不代表已实测的卡点数量。
-- **Boss 房**　新增龍人之喉護衛魔像等 16 个本地房间定义，补全部位破坏绑定、组队准备状态与选房编号校验。79 个可达房间通过离线全链路回归。部分房间仍使用本地单体规则。
+- 修复马奇史东之路切图失败后的回源和重连。圣诞、万圣和赏花地图按活动开关开放，活动场景不再覆盖普通复活点。
+- 区分任务和活动记录。旧存档只读加载时保留原进度，保存失败可重试。
+- 云端日志自动轮转，写入中断后可恢复。新安装默认使用混合伤害判定，活动为 3、26，观察入口 108900 默认关闭。
 
-## 实测范围
+## 升级与验证
 
-离线测试 **3,899/3,899** 通过，失败、跳过、警告、错误均为 0。Win64 解压自检通过，26 个文件与清单一致。按原包版本标记复建，EXE 与 5 个项目程序集逐字节一致。
+先停服并备份整个目录。解压到新的可写目录，运行 `self-check.cmd`。迁移时从同一份备份恢复 `profiles`、`players`、`state` 和配置，再启动本地服。
 
-Steam、Android 真机、跨设备组队和弱网切图待验。资源金库缺少 `Field_906`，活动入口与场景加载需客户端确认。现有资源没有原始碰撞几何，离线落点审计无法确认所有位置都可通行。護衛魔像本地使用 Lv232，画面建议 Lv229，原版房号和数值仍待核对。前置登录与认证仍需官方服务。
+发布前离线回归通过 4,009/4,009。Steam 和 Android 真机切图、跨设备组队仍待实测。前置登录与认证仍需官方服务。
 
-## 安装与校验
+## 校验文件
 
-先停服并备份整个目录。将新包解压到新的可写目录，运行 `self-check.cmd`。迁移时一并恢复同一时点的 profiles、players、state 和配置，保留人物与交易账本的一致性。
+- `ToramLocalRealm-Win64-r9.6.zip` 共 44,689,271 字节，42.62 MB，包含 26 个文件。
+- SHA-256 为 `2a5b9adfe32a67edf8a6534831d7bb34b511eb8b4a545320fa08b2d7faf0ee71`。
+- 解压前请核对 ZIP 摘要。双行校验表还列出了程序的摘要，逐文件数据见 `PACKAGE-MANIFEST.json`。
 
-- `ToramLocalRealm-CSharp-Win64-AllInOne.zip` 共 44,674,950 字节，42.61 MB。
-- SHA-256 为 `366b3cce24f7b539043ed10d4895c4d2e9c365c90ce4e78904fac129b53c1208`。
-- `SHA256SUMS.txt` 列出 ZIP 和 EXE 的摘要，另附单行校验文件及逐文件清单。
+## r9.5 历史版本
+
+[下载 r9.5](https://github.com/xihejiang233-sys/toram-local-realm-releases/releases/tag/r9.5)
 
 ## r9.4 历史版本
 
